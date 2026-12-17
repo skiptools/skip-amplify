@@ -15,10 +15,10 @@ let package = Package(
         .library(name: "SkipAmplify", type: .dynamic, targets: ["SkipAmplify"]),
     ],
     dependencies: [
-        .package(url: "https://source.skip.tools/skip.git", from: "1.2.26"),
-        .package(url: "https://source.skip.tools/skip-foundation.git", from: "1.0.0"),
-        .package(url: "https://source.skip.tools/skip-model.git", from: "1.4.2"),
-        .package(url: "https://source.skip.tools/skip-ui.git", from: "1.0.0"),
+        .package(url: "https://github.com/skiptools/skip.git", from: "1.2.26"),
+        .package(url: "https://github.com/skiptools/skip-foundation.git", from: "1.0.0"),
+        .package(url: "https://github.com/skiptools/skip-model.git", from: "1.4.2"),
+        .package(url: "https://github.com/skiptools/skip-ui.git", from: "1.0.0"),
         .package(url: "https://github.com/aws-amplify/amplify-swift.git", from: "2.58.1")
     ],
     targets: [
@@ -37,7 +37,7 @@ let package = Package(
 )
 
 if ProcessInfo.processInfo.environment["SKIP_BRIDGE"] ?? "0" != "0" {
-    package.dependencies += [.package(url: "https://source.skip.tools/skip-fuse.git", "0.0.0"..<"2.0.0")]
+    package.dependencies += [.package(url: "https://github.com/skiptools/skip-fuse.git", "0.0.0"..<"2.0.0")]
     package.targets.forEach({ target in
         target.dependencies += [.product(name: "SkipFuse", package: "skip-fuse")]
     })
